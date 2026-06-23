@@ -4,7 +4,9 @@ const engine = createSeoEngine();
 
 console.log(
   engine.generate({
-    title: "Hello",
-    description: "Test SEO",
+    title: "My App",
+    description: "Best app ever",
+    url: "https://example.com",
+    image: "https://example.com/img.png",
   }),
 );

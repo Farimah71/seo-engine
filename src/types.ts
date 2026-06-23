@@ -1,0 +1,18 @@
+export type SeoDTO = {
+  title: string;
+  description: string;
+
+  url?: string;
+  image?: string;
+  siteName?: string;
+
+  locale?: string;
+};
+
+export type SeoResult = {
+  title: string;
+  meta: Record<string, string>;
+  link: Record<string, string>;
+  openGraph: Record<string, string>;
+  twitter: Record<string, string>;
+};
