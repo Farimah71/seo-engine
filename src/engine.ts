@@ -1,6 +1,7 @@
 import { validateSeoDTO } from "./validator.js";
 import { applyFallbacks } from "./fallbacks.js";
 import { scoreSeo } from "./scorer.js";
+import { schemaRegistry } from "./schema/index.js";
 import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
 
 export const createSeoEngine = (config?: {
@@ -9,6 +10,7 @@ export const createSeoEngine = (config?: {
   twitterCard?: string;
   plugins?: SeoPlugin[];
   debug?: boolean;
+  schemaType?: "WebPage" | "Article" | "Organization";
 }) => {
   const settings = {
     siteName: config?.siteName ?? "My App",
@@ -71,13 +73,21 @@ export const createSeoEngine = (config?: {
         }
       }
 
-      // 6: ⭐ SEO SCORING
+      // 6: ⭐ SEO scoring
       const seoScore = config?.debug ? scoreSeo(processedDto) : undefined;
 
-      // 7: return final output
+      // 7: schema builder
+      const schemaBuilder = config?.schemaType
+        ? schemaRegistry[config.schemaType]
+        : schemaRegistry.WebPage;
+
+      const structuredData = schemaBuilder(processedDto);
+
+      // 8: return final output
       return {
         ...result,
-        ...(config?.debug ? { seoScore } : {}),
+        seoScore,
+        structuredData,
       };
     },
   };

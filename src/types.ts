@@ -9,12 +9,22 @@ export type SeoDTO = {
   locale?: string;
 };
 
+type SeoScore = {
+  score: number;
+  issues: string[];
+  grade: string;
+};
+
 export type SeoResult = {
   title: string;
   meta: Record<string, string>;
   link: Record<string, string>;
   openGraph: Record<string, string>;
   twitter: Record<string, string>;
+
+  seoScore?: SeoScore | undefined;
+
+  structuredData?: Record<string, unknown>;
 };
 
 export type SeoPlugin = {
