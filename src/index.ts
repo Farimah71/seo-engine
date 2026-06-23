@@ -1,5 +1,6 @@
 import { validateSeoDTO } from "./validator.js";
 import { applyFallbacks } from "./fallbacks.js";
+import { scoreSeo } from "./scorer.js";
 import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
 
 export const createSeoEngine = (config?: {
@@ -7,6 +8,7 @@ export const createSeoEngine = (config?: {
   locale?: string;
   twitterCard?: string;
   plugins?: SeoPlugin[];
+  debug?: boolean;
 }) => {
   const settings = {
     siteName: config?.siteName ?? "My App",
@@ -69,7 +71,14 @@ export const createSeoEngine = (config?: {
         }
       }
 
-      return result;
+      // 6: ⭐ SEO SCORING
+      const seoScore = config?.debug ? scoreSeo(processedDto) : undefined;
+
+      // 7: return final output
+      return {
+        ...result,
+        ...(config?.debug ? { seoScore } : {}),
+      };
     },
   };
 };
