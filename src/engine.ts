@@ -2,6 +2,7 @@ import { validateSeoDTO } from "./validator.js";
 import { applyFallbacks } from "./fallbacks.js";
 import { scoreSeo } from "./scorer.js";
 import { schemaRegistry } from "./schema/index.js";
+import { renderMetaTags } from "./renderer.js";
 import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
 
 export const createSeoEngine = (config?: {
@@ -88,6 +89,11 @@ export const createSeoEngine = (config?: {
         ...result,
         seoScore,
         structuredData,
+        html: renderMetaTags({
+          ...result,
+          seoScore,
+          structuredData,
+        }),
       };
     },
   };

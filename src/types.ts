@@ -25,6 +25,8 @@ export type SeoResult = {
   seoScore?: SeoScore | undefined;
 
   structuredData?: Record<string, unknown>;
+
+  html?: string;
 };
 
 export type SeoPlugin = {
