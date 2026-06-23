@@ -1,3 +1,5 @@
+import { validateSeoDTO } from "./validator.js";
+import { applyFallbacks } from "./fallbacks.js";
 import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
 
 export const createSeoEngine = (config?: {
@@ -16,16 +18,22 @@ export const createSeoEngine = (config?: {
 
   return {
     generate(dto: SeoDTO): SeoResult {
-      // STEP 1: run before hooks
       let processedDto = { ...dto };
 
+      // 1. plugins BEFORE
       for (const plugin of plugins) {
         if (plugin.beforeGenerate) {
           processedDto = plugin.beforeGenerate(processedDto);
         }
       }
 
-      // STEP 2: core generation
+      // 2. validation
+      validateSeoDTO(processedDto);
+
+      // 3. fallback system
+      processedDto = applyFallbacks(processedDto, settings.siteName);
+
+      // 4. core generation
       let result: SeoResult = {
         title: `${processedDto.title} | ${settings.siteName}`,
 
@@ -54,7 +62,7 @@ export const createSeoEngine = (config?: {
         },
       };
 
-      // STEP 3: run after hooks
+      // 5. plugins AFTER
       for (const plugin of plugins) {
         if (plugin.afterGenerate) {
           result = plugin.afterGenerate(result, processedDto);
