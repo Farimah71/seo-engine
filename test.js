@@ -1,12 +1,13 @@
 import { createSeoEngine } from "./dist/index.js";
 
-const engine = createSeoEngine();
+const engine = createSeoEngine({
+  siteName: "SEO Engine Demo",
+});
 
 console.log(
   engine.generate({
-    title: "My App",
-    description: "Best app ever",
+    title: "Home Page",
+    description: "Welcome to my app",
     url: "https://example.com",
-    image: "https://example.com/img.png",
   }),
 );
