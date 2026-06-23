@@ -16,3 +16,10 @@ export type SeoResult = {
   openGraph: Record<string, string>;
   twitter: Record<string, string>;
 };
+
+export type SeoPlugin = {
+  name: string;
+
+  beforeGenerate?: (dto: SeoDTO) => SeoDTO;
+  afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
+};

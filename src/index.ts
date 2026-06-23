@@ -1,53 +1,67 @@
-import type { SeoDTO, SeoResult } from "./types.js";
+import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
 
-const defaultSeo = {
-  siteName: "My App",
-  locale: "en_US",
-  twitterCard: "summary_large_image",
-};
-
-export const createSeoEngine = (config?: Partial<typeof defaultSeo>) => {
+export const createSeoEngine = (config?: {
+  siteName?: string;
+  locale?: string;
+  twitterCard?: string;
+  plugins?: SeoPlugin[];
+}) => {
   const settings = {
     siteName: config?.siteName ?? "My App",
     locale: config?.locale ?? "en_US",
     twitterCard: config?.twitterCard ?? "summary_large_image",
   };
 
+  const plugins = config?.plugins ?? [];
+
   return {
     generate(dto: SeoDTO): SeoResult {
-      const title = dto.title;
-      const description = dto.description;
+      // STEP 1: run before hooks
+      let processedDto = { ...dto };
 
-      const url = dto.url ?? "";
+      for (const plugin of plugins) {
+        if (plugin.beforeGenerate) {
+          processedDto = plugin.beforeGenerate(processedDto);
+        }
+      }
 
-      return {
-        title: `${title} | ${settings.siteName}`,
+      // STEP 2: core generation
+      let result: SeoResult = {
+        title: `${processedDto.title} | ${settings.siteName}`,
 
         meta: {
-          description,
-          viewport: "width=device-width, initial-scale=1",
+          description: processedDto.description,
         },
 
         link: {
-          canonical: url,
+          canonical: processedDto.url ?? "",
         },
 
         openGraph: {
-          "og:title": title,
-          "og:description": description,
-          "og:url": url,
+          "og:title": processedDto.title,
+          "og:description": processedDto.description,
+          "og:url": processedDto.url ?? "",
           "og:site_name": settings.siteName,
           "og:locale": settings.locale,
-          "og:image": dto.image ?? "",
+          "og:image": processedDto.image ?? "",
         },
 
         twitter: {
           "twitter:card": settings.twitterCard,
-          "twitter:title": title,
-          "twitter:description": description,
-          "twitter:image": dto.image ?? "",
+          "twitter:title": processedDto.title,
+          "twitter:description": processedDto.description,
+          "twitter:image": processedDto.image ?? "",
         },
       };
+
+      // STEP 3: run after hooks
+      for (const plugin of plugins) {
+        if (plugin.afterGenerate) {
+          result = plugin.afterGenerate(result, processedDto);
+        }
+      }
+
+      return result;
     },
   };
 };
