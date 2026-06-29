@@ -12,4 +12,5 @@ export type {
   SeoPlugin,
   SeoPluginFactory,
   SeoEngineConfig,
+  SeoEngine,
 } from "./types.js";

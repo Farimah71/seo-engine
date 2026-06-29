@@ -49,3 +49,7 @@ export type SeoResult = {
 
   html?: string;
 };
+
+export type SeoEngine = {
+  generate: (dto: SeoDTO) => SeoResult;
+};

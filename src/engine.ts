@@ -3,9 +3,9 @@ import { applyFallbacks } from "./fallbacks.js";
 import { scoreSeo } from "./scorer.js";
 import { schemaRegistry, SchemaTypes } from "./schema/index.js";
 import { renderMetaTags } from "./renderer.js";
-import type { SeoDTO, SeoResult, SeoEngineConfig } from "./types.js";
+import type { SeoDTO, SeoResult, SeoEngineConfig, SeoEngine } from "./types.js";
 
-export const createSeoEngine = (config: SeoEngineConfig) => {
+export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
   const settings = {
     siteName: config?.siteName ?? "My App",
     locale: config?.locale ?? "en_US",
