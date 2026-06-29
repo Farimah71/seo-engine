@@ -15,6 +15,25 @@ type SeoScore = {
   grade: string;
 };
 
+
+export type SeoPlugin = {
+  name: string;
+  
+  beforeGenerate?: (dto: SeoDTO) => SeoDTO;
+  afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
+};
+
+export type SchemaType = "WebPage" | "Article" | "Organization";
+
+export type SeoEngineConfig = {
+  siteName?: string;
+  locale?: string;
+  twitterCard?: string;
+  plugins?: SeoPlugin[];
+  debug?: boolean;
+  schemaType?: SchemaType;
+};
+
 export type SeoResult = {
   title: string;
   meta: Record<string, string>;
@@ -27,11 +46,4 @@ export type SeoResult = {
   structuredData?: Record<string, unknown>;
 
   html?: string;
-};
-
-export type SeoPlugin = {
-  name: string;
-
-  beforeGenerate?: (dto: SeoDTO) => SeoDTO;
-  afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
 };

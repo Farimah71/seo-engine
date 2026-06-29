@@ -3,16 +3,9 @@ import { applyFallbacks } from "./fallbacks.js";
 import { scoreSeo } from "./scorer.js";
 import { schemaRegistry } from "./schema/index.js";
 import { renderMetaTags } from "./renderer.js";
-import type { SeoDTO, SeoResult, SeoPlugin } from "./types.js";
+import type { SeoDTO, SeoResult, SeoEngineConfig } from "./types.js";
 
-export const createSeoEngine = (config?: {
-  siteName?: string;
-  locale?: string;
-  twitterCard?: string;
-  plugins?: SeoPlugin[];
-  debug?: boolean;
-  schemaType?: "WebPage" | "Article" | "Organization";
-}) => {
+export const createSeoEngine = (config: SeoEngineConfig) => {
   const settings = {
     siteName: config?.siteName ?? "My App",
     locale: config?.locale ?? "en_US",
