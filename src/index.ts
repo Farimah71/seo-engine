@@ -6,4 +6,10 @@ export {
   type SchemaBuilder,
 } from "./schema/index.js";
 
-export type { SeoDTO, SeoResult, SeoPlugin, SeoEngineConfig } from "./types.js";
+export type {
+  SeoDTO,
+  SeoResult,
+  SeoPlugin,
+  SeoPluginFactory,
+  SeoEngineConfig,
+} from "./types.js";

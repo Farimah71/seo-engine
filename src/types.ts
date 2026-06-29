@@ -24,6 +24,8 @@ export type SeoPlugin = {
   afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
 };
 
+export type SeoPluginFactory<T = unknown> = (options: T) => SeoPlugin;
+
 export type SeoEngineConfig = {
   siteName?: string;
   locale?: string;
