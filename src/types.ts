@@ -17,11 +17,21 @@ type SeoScore = {
   grade: string;
 };
 
+export type SeoDefaults = {
+  siteName: string;
+  locale: string;
+  twitterCard: string;
+};
+
 export type SeoPlugin = {
   name: string;
 
-  beforeGenerate?: (dto: SeoDTO) => SeoDTO;
-  afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
+  beforeGenerate?: (dto: SeoDTO, defaults: SeoDefaults) => SeoDTO;
+  afterGenerate?: (
+    result: SeoResult,
+    dto: SeoDTO,
+    defaults: SeoDefaults,
+  ) => SeoResult;
 };
 
 export type SeoPluginFactory<T = unknown> = (options: T) => SeoPlugin;

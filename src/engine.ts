@@ -6,13 +6,14 @@ import { renderMetaTags } from "./renderer.js";
 import type { SeoDTO, SeoResult, SeoEngineConfig, SeoEngine } from "./types.js";
 
 export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
-  const settings = {
-    siteName: config?.siteName ?? "My App",
-    locale: config?.locale ?? "en_US",
-    twitterCard: config?.twitterCard ?? "summary_large_image",
+  const defaults = {
+    siteName: config.siteName ?? "My App",
+    locale: config.locale ?? "en_US",
+    twitterCard: config.twitterCard ?? "summary_large_image",
   };
 
-  const plugins = config?.plugins ?? [];
+  const plugins = config.plugins ?? [];
+  const debug = config.debug ?? false;
 
   return {
     generate(dto: SeoDTO): SeoResult {
@@ -21,7 +22,7 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       // 1. plugins BEFORE
       for (const plugin of plugins) {
         if (plugin.beforeGenerate) {
-          processedDto = plugin.beforeGenerate(processedDto);
+          processedDto = plugin.beforeGenerate(processedDto, defaults);
         }
       }
 
@@ -29,11 +30,11 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       validateSeoDTO(processedDto);
 
       // 3. fallback system
-      processedDto = applyFallbacks(processedDto, settings.siteName);
+      processedDto = applyFallbacks(processedDto, defaults.siteName);
 
       // 4. core generation
       let result: SeoResult = {
-        title: `${processedDto.title} | ${settings.siteName}`,
+        title: `${processedDto.title} | ${defaults.siteName}`,
 
         meta: {
           description: processedDto.description,
@@ -47,13 +48,13 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
           "og:title": processedDto.title,
           "og:description": processedDto.description,
           "og:url": processedDto.url ?? "",
-          "og:site_name": settings.siteName,
-          "og:locale": settings.locale,
+          "og:site_name": defaults.siteName,
+          "og:locale": defaults.locale,
           "og:image": processedDto.image ?? "",
         },
 
         twitter: {
-          "twitter:card": settings.twitterCard,
+          "twitter:card": defaults.twitterCard,
           "twitter:title": processedDto.title,
           "twitter:description": processedDto.description,
           "twitter:image": processedDto.image ?? "",
@@ -63,17 +64,17 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       // 5. plugins AFTER
       for (const plugin of plugins) {
         if (plugin.afterGenerate) {
-          result = plugin.afterGenerate(result, processedDto);
+          result = plugin.afterGenerate(result, processedDto, defaults);
         }
       }
 
       // 6: ⭐ SEO scoring
-      const seoScore = config?.debug ? scoreSeo(processedDto) : undefined;
+      const seoScore = debug ? scoreSeo(processedDto) : undefined;
 
       // 7: schema builder
       const schemaBuilder =
-        config?.schemaBuilder ??
-        schemaRegistry[config?.schemaType ?? SchemaTypes.WebPage];
+        config.schemaBuilder ??
+        schemaRegistry[config.schemaType ?? SchemaTypes.WebPage];
 
       const structuredData = schemaBuilder(processedDto);
 
