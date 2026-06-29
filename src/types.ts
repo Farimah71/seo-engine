@@ -25,6 +25,7 @@ export type SeoDefaults = {
 
 export type SeoPlugin = {
   name: string;
+  priority?: number;
 
   beforeGenerate?: (dto: SeoDTO, defaults: SeoDefaults) => SeoDTO;
   afterGenerate?: (

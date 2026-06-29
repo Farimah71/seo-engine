@@ -13,6 +13,10 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
   };
 
   const plugins = config.plugins ?? [];
+  const sortedPlugins = [...plugins].sort(
+    (a, b) => (a.priority ?? 0) - (b.priority ?? 0),
+  );
+
   const debug = config.debug ?? false;
 
   return {
@@ -20,7 +24,7 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       let processedDto = { ...dto };
 
       // 1. plugins BEFORE
-      for (const plugin of plugins) {
+      for (const plugin of sortedPlugins) {
         if (plugin.beforeGenerate) {
           processedDto = plugin.beforeGenerate(processedDto, defaults);
         }
@@ -62,7 +66,7 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       };
 
       // 5. plugins AFTER
-      for (const plugin of plugins) {
+      for (const plugin of sortedPlugins) {
         if (plugin.afterGenerate) {
           result = plugin.afterGenerate(result, processedDto, defaults);
         }
