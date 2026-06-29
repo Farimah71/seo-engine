@@ -23,7 +23,13 @@ export type SeoPlugin = {
   afterGenerate?: (result: SeoResult, dto: SeoDTO) => SeoResult;
 };
 
-export type SchemaType = "WebPage" | "Article" | "Organization";
+export const SchemaTypes = {
+  WebPage: "WebPage",
+  Article: "Article",
+  Organization: "Organization",
+} as const;
+
+export type SchemaType = (typeof SchemaTypes)[keyof typeof SchemaTypes];
 
 export type SeoEngineConfig = {
   siteName?: string;
