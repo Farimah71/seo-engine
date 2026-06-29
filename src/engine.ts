@@ -1,7 +1,7 @@
 import { validateSeoDTO } from "./validator.js";
 import { applyFallbacks } from "./fallbacks.js";
 import { scoreSeo } from "./scorer.js";
-import { schemaRegistry } from "./schema/index.js";
+import { schemaRegistry, SchemaTypes } from "./schema/index.js";
 import { renderMetaTags } from "./renderer.js";
 import type { SeoDTO, SeoResult, SeoEngineConfig } from "./types.js";
 
@@ -71,9 +71,9 @@ export const createSeoEngine = (config: SeoEngineConfig) => {
       const seoScore = config?.debug ? scoreSeo(processedDto) : undefined;
 
       // 7: schema builder
-      const schemaBuilder = config?.schemaType
-        ? schemaRegistry[config.schemaType]
-        : schemaRegistry.WebPage;
+      const schemaBuilder =
+        config?.schemaBuilder ??
+        schemaRegistry[config?.schemaType ?? SchemaTypes.WebPage];
 
       const structuredData = schemaBuilder(processedDto);
 

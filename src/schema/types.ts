@@ -1,5 +1,11 @@
 import type { SeoDTO } from "../types.js";
 
-export type SchemaType = "WebPage" | "Article" | "Organization";
+export const SchemaTypes = {
+  WebPage: "WebPage",
+  Article: "Article",
+  Organization: "Organization",
+} as const;
+
+export type SchemaType = (typeof SchemaTypes)[keyof typeof SchemaTypes];
 
 export type SchemaBuilder = (dto: SeoDTO) => Record<string, unknown>;

@@ -1,10 +1,9 @@
 export { createSeoEngine } from "./engine.js";
-export { SchemaTypes } from "./types.js";
 
-export type {
-  SeoDTO,
-  SeoResult,
-  SeoPlugin,
-  SchemaType,
-  SeoEngineConfig,
-} from "./types.js";
+export {
+  SchemaTypes,
+  type SchemaType,
+  type SchemaBuilder,
+} from "./schema/index.js";
+
+export type { SeoDTO, SeoResult, SeoPlugin, SeoEngineConfig } from "./types.js";
