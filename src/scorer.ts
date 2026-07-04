@@ -1,40 +1,46 @@
 import type { SeoDTO } from "./types.js";
 
+const TITLE_SCORE = 30;
+const DESCRIPTION_SCORE = 30;
+const URL_SCORE = 15;
+const IMAGE_SCORE = 15;
+const BONUS_SCORE = 10;
+
 export const scoreSeo = (dto: SeoDTO) => {
   let score = 0;
-  const issues = [];
+  const issues: string[] = [];
 
   // Title
   if (dto.title) {
-    score += 25;
+    score += TITLE_SCORE;
   } else {
     issues.push("Missing title");
   }
 
   // Description
   if (dto.description) {
-    score += 25;
+    score += DESCRIPTION_SCORE;
   } else {
     issues.push("Missing description");
   }
 
   // URL
   if (dto.url) {
-    score += 15;
+    score += URL_SCORE;
   } else {
     issues.push("Missing canonical URL");
   }
 
   // Image (OG richness)
   if (dto.image) {
-    score += 20;
+    score += IMAGE_SCORE;
   } else {
     issues.push("Missing og:image");
   }
 
   // Site richness bonus
   if (dto.title && dto.description && dto.url && dto.image) {
-    score += 15;
+    score += BONUS_SCORE;
   }
 
   return {
@@ -43,11 +49,11 @@ export const scoreSeo = (dto: SeoDTO) => {
     grade:
       score >= 90
         ? "A ⭐⭐⭐⭐⭐"
-        : score >= 75
+        : score >= 80
           ? "B ⭐⭐⭐⭐"
-          : score >= 60
+          : score >= 70
             ? "C ⭐⭐⭐"
-            : score >= 40
+            : score >= 60
               ? "D ⭐⭐"
               : "F ⭐",
   };
