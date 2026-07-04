@@ -1,7 +1,7 @@
 import type { SeoResult } from "./types.js";
 
 export const renderMetaTags = (data: SeoResult) => {
-  const metaTags = [];
+  const metaTags: string[] = [];
 
   // title
   metaTags.push(`<title>${data.title}</title>`);
