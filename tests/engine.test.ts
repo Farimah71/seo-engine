@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSeoEngine, SchemaTypes } from "../src";
-
-const validDto = {
-  title: "Home",
-  description: "Welcome to my website.",
-  url: "https://example.com",
-  image: "https://example.com/image.png",
-};
+import { validDto } from "./fixtures/seo-dto";
 
 describe("createSeoEngine()", () => {
   describe("generated output", () => {
