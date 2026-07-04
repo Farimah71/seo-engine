@@ -34,7 +34,7 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       validateSeoDTO(processedDto);
 
       // 3. fallback system
-      processedDto = applyFallbacks(processedDto, defaults.siteName);
+      processedDto = applyFallbacks(processedDto);
 
       // 4. core generation
       let result: SeoResult = {
