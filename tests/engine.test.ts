@@ -140,10 +140,21 @@ describe("createSeoEngine()", () => {
           ...validDto,
           title: "",
         }),
-      ).toThrow("SEO Engine: 'title' is required");
+      ).toThrow("SEO title is required");
     });
 
-    it("throws when description is missing", () => {
+    it("allows missing description", () => {
+      const engine = createSeoEngine();
+
+      expect(() =>
+        engine.generate({
+          ...validDto,
+          description: undefined,
+        }),
+      ).not.toThrow();
+    });
+
+    it("allows empty description", () => {
       const engine = createSeoEngine();
 
       expect(() =>
@@ -151,7 +162,7 @@ describe("createSeoEngine()", () => {
           ...validDto,
           description: "",
         }),
-      ).toThrow("SEO Engine: 'description' is required");
+      ).not.toThrow();
     });
   });
 

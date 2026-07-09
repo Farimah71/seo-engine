@@ -41,27 +41,41 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
         title: `${processedDto.title} | ${defaults.siteName}`,
 
         meta: {
-          description: processedDto.description,
+          ...(processedDto.description && {
+            description: processedDto.description,
+          }),
         },
 
         link: {
-          canonical: processedDto.url ?? "",
+          ...(processedDto.url && {
+            canonical: processedDto.url,
+          }),
         },
 
         openGraph: {
           "og:title": processedDto.title,
-          "og:description": processedDto.description,
-          "og:url": processedDto.url ?? "",
           "og:site_name": defaults.siteName,
           "og:locale": defaults.locale,
-          "og:image": processedDto.image ?? "",
+          ...(processedDto.description && {
+            "og:description": processedDto.description,
+          }),
+          ...(processedDto.url && {
+            "og:url": processedDto.url,
+          }),
+          ...(processedDto.image && {
+            "og:image": processedDto.image,
+          }),
         },
 
         twitter: {
           "twitter:card": defaults.twitterCard,
           "twitter:title": processedDto.title,
-          "twitter:description": processedDto.description,
-          "twitter:image": processedDto.image ?? "",
+          ...(processedDto.description && {
+            "twitter:description": processedDto.description,
+          }),
+          ...(processedDto.image && {
+            "twitter:image": processedDto.image,
+          }),
         },
       };
 

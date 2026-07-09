@@ -2,7 +2,7 @@ import type { SchemaType, SchemaBuilder } from "./schema/index.js";
 
 export type SeoDTO = {
   title: string;
-  description: string;
+  description?: string;
 
   url?: string;
   image?: string;
