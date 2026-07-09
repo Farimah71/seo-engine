@@ -20,7 +20,7 @@ type SeoScore = {
 export type SeoDefaults = {
   siteName: string;
   locale: string;
-  twitterCard: string;
+  twitterCard: TwitterCard;
 };
 
 export type SeoPlugin = {
@@ -37,10 +37,12 @@ export type SeoPlugin = {
 
 export type SeoPluginFactory<T = unknown> = (options: T) => SeoPlugin;
 
+export type TwitterCard = "summary" | "summary_large_image";
+
 export type SeoEngineConfig = {
   siteName?: string;
   locale?: string;
-  twitterCard?: string;
+  twitterCard?: TwitterCard;
   plugins?: SeoPlugin[];
   debug?: boolean;
   schemaType?: SchemaType;
