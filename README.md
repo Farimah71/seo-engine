@@ -2,7 +2,7 @@
 
 A lightweight, framework-agnostic TypeScript library for generating SEO metadata from a single configuration object.
 
-> Generate consistent meta tags, Open Graph data, Twitter cards, structured data, and HTML output with an extensible plugin system.
+> Generate consistent meta tags, Open Graph data, Twitter Cards, structured data, and HTML output with an extensible plugin system.
 
 ---
 
@@ -10,7 +10,7 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 
 - 🚀 Framework-agnostic
 - 📝 TypeScript-first API
-- 🔌 Plugin architecture
+- 🔌 Extensible plugin architecture
 - 🏗️ Configurable schema builders
 - 🌐 Open Graph support
 - 🐦 Twitter Card support
@@ -18,7 +18,7 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 - 🧩 JSON-LD structured data
 - ✨ Sensible defaults and fallbacks
 - 📊 Optional SEO scoring
-- 🧪 Designed for testing and extensibility
+- 🧪 Fully tested and designed for extensibility
 
 ---
 
@@ -48,60 +48,164 @@ const result = seo.generate({
 console.log(result);
 ```
 
----
+The generated result contains:
 
-## 📄 Output
-
-The generated result includes:
-
-- SEO title
-- Meta tags
-- Open Graph tags
-- Twitter Card tags
-- Canonical link
-- Structured data (JSON-LD)
-- Rendered HTML
-- Optional SEO score
+```ts
+{
+  (title, meta, link, openGraph, twitter, structuredData, html);
+}
+```
 
 ---
 
 ## ⚙️ Configuration
 
 ```ts
-createSeoEngine({
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine({
   siteName: "My App",
   locale: "en_US",
   twitterCard: "summary_large_image",
-  plugins: [],
-  schemaType: "WebPage",
   debug: true,
 });
 ```
+
+Available options:
+
+| Option          | Description                 |
+| --------------- | --------------------------- |
+| `siteName`      | Default website name        |
+| `locale`        | Default locale for metadata |
+| `twitterCard`   | Twitter card type           |
+| `plugins`       | Custom SEO plugins          |
+| `schemaType`    | Built-in schema type        |
+| `schemaBuilder` | Custom JSON-LD builder      |
+| `debug`         | Enables SEO scoring         |
+
+---
+
+## 📄 Generating SEO Data
+
+The engine accepts a simple DTO:
+
+```ts
+const result = seo.generate({
+  title: "About Us",
+  description: "Learn more about our company",
+  url: "https://example.com/about",
+  image: "https://example.com/image.png",
+});
+```
+
+`title` is required.
+
+Other fields are optional and can be generated or extended through plugins and fallbacks.
 
 ---
 
 ## 🔌 Plugins
 
-Extend the generation pipeline with custom plugins.
+Plugins allow you to customize the SEO generation pipeline.
 
-Plugins can:
+A plugin can:
 
-- Run before SEO generation
-- Run after SEO generation
-- Modify the input DTO
-- Modify the generated output
+- modify input before generation
+- modify output after generation
+- add custom SEO rules
+
+Example:
+
+```ts
+import type { SeoPlugin } from "seo-engine";
+
+const titleCleaner: SeoPlugin = {
+  name: "title-cleaner",
+
+  beforeGenerate(dto) {
+    return {
+      ...dto,
+      title: dto.title.trim(),
+    };
+  },
+};
+```
+
+Register the plugin:
+
+```ts
+const seo = createSeoEngine({
+  plugins: [titleCleaner],
+});
+```
 
 ---
 
-## 🏗️ Schema Builders
+## 🏗️ Custom Schema Builders
 
-Built-in schema types include:
+Built-in schemas are supported:
 
 - WebPage
 - Article
 - Organization
 
-You can also provide your own custom schema builder.
+You can also provide your own JSON-LD schema:
+
+```ts
+const seo = createSeoEngine({
+  schemaBuilder: (dto) => ({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: dto.title,
+  }),
+});
+```
+
+---
+
+## 📊 SEO Scoring
+
+Enable scoring with:
+
+```ts
+const seo = createSeoEngine({
+  debug: true,
+});
+```
+
+The result will include:
+
+```ts
+result.seoScore;
+```
+
+with:
+
+- score
+- grade
+- detected issues
+
+---
+
+## ⚠️ Error Handling
+
+The engine provides structured errors:
+
+```ts
+try {
+  seo.generate({
+    title: "",
+  });
+} catch (error) {
+  console.log(error.code);
+}
+```
+
+Available error codes:
+
+```ts
+ERROR_CODES.INVALID_INPUT;
+```
 
 ---
 
@@ -113,17 +217,33 @@ Creates a new SEO engine instance.
 
 ### `generate(dto)`
 
-Generates SEO metadata from a DTO and returns the generated SEO result.
+Generates SEO metadata from an SEO DTO.
+
+### Exported Types
+
+The package exports:
+
+```ts
+SeoDTO;
+SeoResult;
+SeoEngine;
+SeoEngineConfig;
+SeoPlugin;
+SeoPluginFactory;
+SeoDefaults;
+SchemaBuilder;
+SchemaType;
+```
 
 ---
 
 ## 🛣️ Roadmap
 
-- Comprehensive test suite
 - Additional schema types
 - More official plugins
 - Framework-specific integrations
-- Automated releases with GitHub Actions
+- Automated npm releases
+- Extended SEO analysis
 
 ---
 
@@ -131,7 +251,7 @@ Generates SEO metadata from a DTO and returns the generated SEO result.
 
 Contributions, bug reports, feature requests, and improvements are welcome.
 
-Please read the contributing guide before submitting changes.
+Please open an issue or pull request with a clear description of the change.
 
 ---
 
