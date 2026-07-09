@@ -6,6 +6,8 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
+      // Barrel file with re-exports only; contains no executable logic.
+      exclude: ["src/index.ts"],
     },
   },
 });
