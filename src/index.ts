@@ -14,3 +14,5 @@ export type {
   SeoEngineConfig,
   SeoEngine,
 } from "./types.js";
+
+export { ERROR_CODES } from "./errors.js";
