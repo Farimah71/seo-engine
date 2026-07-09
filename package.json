@@ -1,6 +1,15 @@
 {
   "name": "seo-engine",
   "version": "1.1.0",
+  "description": "A lightweight TypeScript SEO metadata generator with Open Graph, Twitter Cards, JSON-LD structured data, and plugin support.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Farimah71/seo-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Farimah71/seo-engine/issues"
+  },
+  "homepage": "https://github.com/Farimah71/seo-engine#readme",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
@@ -31,10 +40,16 @@
       "prettier --write"
     ]
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": [
+    "seo",
+    "typescript",
+    "metadata",
+    "open-graph",
+    "twitter-card",
+    "json-ld",
+    "schema-org"
+  ],
+  "license": "MIT",
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
     "@eslint/js": "^10.0.1",
