@@ -3,7 +3,7 @@ import { buildOrganizationSchema } from "../../src/schema/builders/organization"
 import { organizationDto } from "../fixtures/organization-dto";
 
 describe("buildOrganizationSchema()", () => {
-  it("generates an Organization schema with available fields", () => {
+  it("generates an Organization schema with all available fields", () => {
     const schema = buildOrganizationSchema(organizationDto);
 
     expect(schema).toEqual({
@@ -12,6 +12,15 @@ describe("buildOrganizationSchema()", () => {
       name: "My Company",
       url: "https://example.com",
       logo: "https://example.com/logo.png",
+      sameAs: [
+        "https://twitter.com/mycompany",
+        "https://www.linkedin.com/company/mycompany",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+1-555-123456",
+        contactType: "customer support",
+      },
     });
   });
 

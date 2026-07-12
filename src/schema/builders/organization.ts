@@ -13,4 +13,15 @@ export const buildOrganizationSchema = (dto: SeoDTO) => ({
   ...(dto.image && {
     logo: dto.image,
   }),
+
+  ...(dto.sameAs && {
+    sameAs: dto.sameAs,
+  }),
+
+  ...(dto.contactPoint && {
+    contactPoint: {
+      "@type": "ContactPoint",
+      ...dto.contactPoint,
+    },
+  }),
 });
