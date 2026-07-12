@@ -209,6 +209,7 @@ Built-in schemas are supported:
 - WebPage
 - Article
 - Organization
+- BreadcrumbList
 
 You can also provide your own JSON-LD schema:
 
@@ -300,7 +301,7 @@ SchemaType;
 
 ## 🛣️ Roadmap
 
-- Additional schema types
+- Additional schema types (FAQPage, Product, etc.)
 - More official plugins
 - Framework-specific integrations
 - Automated release workflows
