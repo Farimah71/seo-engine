@@ -18,6 +18,20 @@ export const buildWebPageSchema = (dto: SeoDTO) => ({
     image: dto.image,
   }),
 
+  ...(dto.parentUrl && {
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": dto.parentUrl,
+    },
+  }),
+
+  ...(dto.about && {
+    about: {
+      "@type": "Thing",
+      name: dto.about,
+    },
+  }),
+
   ...(dto.publisher && {
     publisher: {
       "@type": "Organization",
