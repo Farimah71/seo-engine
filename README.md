@@ -1,8 +1,8 @@
 # seo-engine
 
-A lightweight, framework-agnostic TypeScript library for generating SEO metadata from a single configuration object.
+A lightweight, framework-agnostic TypeScript library for generating SEO metadata, Open Graph data, Twitter Cards, structured data, and HTML output from a single configuration object.
 
-> Generate consistent meta tags, Open Graph data, Twitter Cards, structured data, and HTML output with an extensible plugin system.
+> Generate consistent SEO data with sensible defaults, extensible plugins, configurable schema builders, and optional SEO scoring.
 
 ---
 
@@ -10,7 +10,7 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 
 - 🚀 Framework-agnostic
 - 📝 TypeScript-first API
-- 🔌 Extensible plugin architecture
+- 🔌 Extensible plugin system
 - 🏗️ Configurable schema builders
 - 🌐 Open Graph support
 - 🐦 Twitter Card support
@@ -27,6 +27,13 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 ```bash
 npm install seo-engine
 ```
+
+---
+
+## Requirements
+
+- Node.js >= 20
+- TypeScript support included
 
 ---
 
@@ -52,7 +59,13 @@ The generated result contains:
 
 ```ts
 {
-  (title, meta, link, openGraph, twitter, structuredData, html);
+  title,
+  meta,
+  link,
+  openGraph,
+  twitter,
+  structuredData,
+  html,
 }
 ```
 
@@ -73,15 +86,15 @@ const seo = createSeoEngine({
 
 Available options:
 
-| Option          | Description                 |
-| --------------- | --------------------------- |
-| `siteName`      | Default website name        |
-| `locale`        | Default locale for metadata |
-| `twitterCard`   | Twitter card type           |
-| `plugins`       | Custom SEO plugins          |
-| `schemaType`    | Built-in schema type        |
-| `schemaBuilder` | Custom JSON-LD builder      |
-| `debug`         | Enables SEO scoring         |
+| Option          | Description                               |
+| --------------- | ----------------------------------------- |
+| `siteName`      | Default website name                      |
+| `locale`        | Default locale for metadata               |
+| `twitterCard`   | Twitter Card type                         |
+| `plugins`       | Custom SEO plugins                        |
+| `schemaType`    | Built-in schema type                      |
+| `schemaBuilder` | Custom JSON-LD builder                    |
+| `debug`         | Enables debug information and SEO scoring |
 
 ---
 
@@ -112,7 +125,7 @@ A plugin can:
 
 - modify input before generation
 - modify output after generation
-- add custom SEO rules
+- add custom SEO processing rules
 
 Example:
 
@@ -137,6 +150,19 @@ Register the plugin:
 const seo = createSeoEngine({
   plugins: [titleCleaner],
 });
+```
+
+Plugins can also define execution order using `priority`:
+
+```ts
+const plugin: SeoPlugin = {
+  name: "example-plugin",
+  priority: 10,
+
+  afterGenerate(result) {
+    return result;
+  },
+};
 ```
 
 ---
@@ -229,7 +255,6 @@ SeoResult;
 SeoEngine;
 SeoEngineConfig;
 SeoPlugin;
-SeoPluginFactory;
 SeoDefaults;
 SchemaBuilder;
 SchemaType;
@@ -242,7 +267,7 @@ SchemaType;
 - Additional schema types
 - More official plugins
 - Framework-specific integrations
-- Automated npm releases
+- Automated release workflows
 - Extended SEO analysis
 
 ---
@@ -251,10 +276,10 @@ SchemaType;
 
 Contributions, bug reports, feature requests, and improvements are welcome.
 
-Please open an issue or pull request with a clear description of the change.
+Please open an issue or pull request on GitHub with a clear description of the change.
 
 ---
 
 ## 📄 License
 
-MIT
+MIT © 2026 Farimah Fattahi
