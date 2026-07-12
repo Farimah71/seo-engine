@@ -12,6 +12,10 @@ describe("buildArticleSchema()", () => {
       headline: "Article title",
       description: "Article description",
       url: "https://example.com/article",
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://example.com/article",
+      },
       image: "https://example.com/article.png",
       author: {
         "@type": "Person",

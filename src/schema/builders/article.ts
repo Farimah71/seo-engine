@@ -3,6 +3,7 @@ import type { SeoDTO } from "../../types.js";
 export const buildArticleSchema = (dto: SeoDTO) => ({
   "@context": "https://schema.org",
   "@type": "Article",
+
   headline: dto.title,
 
   ...(dto.description && {
@@ -11,6 +12,10 @@ export const buildArticleSchema = (dto: SeoDTO) => ({
 
   ...(dto.url && {
     url: dto.url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": dto.url,
+    },
   }),
 
   ...(dto.image && {

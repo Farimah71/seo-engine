@@ -1,4 +1,6 @@
-export const articleDto = {
+import type { SeoDTO } from "../../src/types.js";
+
+export const articleDto: SeoDTO = {
   title: "Article title",
   description: "Article description",
   url: "https://example.com/article",
