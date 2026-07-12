@@ -23,7 +23,11 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
+  "sideEffects": false,
   "engines": {
     "node": ">=20"
   },
@@ -36,7 +40,7 @@
     "check": "npm run lint && npm run format:check && npm run build && npm test",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset version && npm run check",
+    "release:prepare": "changeset version && npm run check",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -53,14 +57,19 @@
   },
   "keywords": [
     "seo",
+    "seo-engine",
     "typescript",
     "metadata",
     "open-graph",
+    "og-tags",
     "twitter-card",
     "json-ld",
-    "schema-org"
+    "structured-data",
+    "schema-org",
+    "canonical-url"
   ],
   "license": "MIT",
+  "author": "Farimah Fattahi",
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
     "@eslint/js": "^10.0.1",
