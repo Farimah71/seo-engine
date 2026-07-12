@@ -13,6 +13,22 @@ export type SeoDTO = {
   publisher?: string;
   publishedAt?: string;
   modifiedAt?: string;
+
+  breadcrumbs?: Array<{
+    name: string;
+    url?: string;
+  }>;
+
+  sameAs?: string[];
+
+  contactPoint?: {
+    telephone?: string;
+    contactType?: string;
+  };
+
+  about?: string;
+
+  parentUrl?: string;
 };
 
 type SeoScore = {
