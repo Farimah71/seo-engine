@@ -165,6 +165,41 @@ const plugin: SeoPlugin = {
 };
 ```
 
+### Plugin Factories
+
+For reusable and configurable plugins, you can create a factory function that returns a `SeoPlugin`.
+
+Example:
+
+```ts
+import type { SeoPlugin } from "seo-engine";
+
+const createTitleCleaner = (options: { maxLength: number }): SeoPlugin => ({
+  name: "title-cleaner",
+
+  beforeGenerate(dto) {
+    return {
+      ...dto,
+      title: dto.title.slice(0, options.maxLength),
+    };
+  },
+});
+```
+
+Use the plugin factory:
+
+```ts
+const seo = createSeoEngine({
+  plugins: [
+    createTitleCleaner({
+      maxLength: 60,
+    }),
+  ],
+});
+```
+
+Plugin factories are useful for creating reusable plugins with custom configuration.
+
 ---
 
 ## 🏗️ Custom Schema Builders
@@ -255,6 +290,7 @@ SeoResult;
 SeoEngine;
 SeoEngineConfig;
 SeoPlugin;
+SeoPluginFactory;
 SeoDefaults;
 SchemaBuilder;
 SchemaType;
