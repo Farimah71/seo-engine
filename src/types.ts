@@ -9,6 +9,10 @@ export type SeoDTO = {
   siteName?: string;
 
   locale?: string;
+  author?: string;
+  publisher?: string;
+  publishedAt?: string;
+  modifiedAt?: string;
 };
 
 type SeoScore = {
