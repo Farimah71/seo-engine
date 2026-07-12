@@ -19,6 +19,10 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
 
   const debug = config.debug ?? false;
 
+  const schemaBuilder =
+    config.schemaBuilder ??
+    schemaRegistry[config.schemaType ?? SchemaTypes.WebPage];
+
   return {
     generate(dto: SeoDTO): SeoResult {
       let processedDto = { ...dto };
@@ -90,10 +94,6 @@ export const createSeoEngine = (config: SeoEngineConfig = {}): SeoEngine => {
       const seoScore = debug ? scoreSeo(processedDto) : undefined;
 
       // 7: schema builder
-      const schemaBuilder =
-        config.schemaBuilder ??
-        schemaRegistry[config.schemaType ?? SchemaTypes.WebPage];
-
       const structuredData = schemaBuilder(processedDto);
 
       // 8: return final output
