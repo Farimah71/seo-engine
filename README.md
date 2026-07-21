@@ -13,6 +13,7 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 
 - 🚀 Framework-agnostic
 - 📝 TypeScript-first API
+- 🪶 Zero runtime dependencies
 - 🔌 Extensible plugin system
 - 🏗️ Configurable schema builders
 - 🌐 Open Graph support
