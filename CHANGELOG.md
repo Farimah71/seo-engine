@@ -1,0 +1,13 @@
+# seo-engine
+
+## 1.1.0
+
+### Minor Changes
+
+- ebbf07f: Expand structured data support with richer schema builders
+- 0db5513: Improve built-in schema builders with richer structured data fields
+- f8e7cc8: Add SEO DTO validation and improve invalid input handling
+
+### Patch Changes
+
+- 3566a30: Improve SEO generation performance by caching static schema builder resolution.
