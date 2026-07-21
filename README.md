@@ -7,6 +7,8 @@ A lightweight, framework-agnostic TypeScript library for generating SEO metadata
 
 > Generate consistent SEO data with sensible defaults, extensible plugins, configurable schema builders, and optional SEO scoring.
 
+📦 Available on npm: https://www.npmjs.com/package/seo-engine
+
 ---
 
 ## ✨ Features
