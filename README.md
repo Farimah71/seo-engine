@@ -71,6 +71,140 @@ The generated result contains:
 
 ---
 
+## 🌐 Framework Compatibility
+
+`seo-engine` is framework-agnostic and works with any JavaScript or TypeScript application.
+
+It can be used with:
+
+- Vanilla JavaScript / TypeScript
+- React / Next.js
+- Vue / Nuxt
+- Angular
+- Other JavaScript and TypeScript frameworks
+
+The engine focuses on generating SEO data. Framework-specific libraries can handle injecting the generated data into the document head.
+
+### Vanilla JavaScript Example
+
+```ts
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine();
+
+const result = seo.generate({
+  title: "Home",
+  description: "Welcome to my website",
+});
+
+document.title = result.title;
+```
+
+### Next.js Example
+
+```ts
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine({
+  siteName: "My App",
+});
+
+export function generateMetadata() {
+  const result = seo.generate({
+    title: "Home",
+    description: "Welcome to my website",
+    image: "https://example.com/image.png",
+  });
+
+  return {
+    title: result.title,
+    description: result.meta.description,
+    openGraph: result.openGraph,
+    twitter: result.twitter,
+  };
+}
+```
+
+### Nuxt Example
+
+Nuxt can consume generated metadata using `useSeoMeta` and structured data using `useHead`.
+
+```ts
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine({
+  siteName: "My App",
+});
+
+const result = seo.generate({
+  title: "Home",
+  description: "Welcome to my website",
+  url: "https://example.com",
+});
+
+useSeoMeta({
+  title: result.title,
+  description: result.meta.description,
+  ogTitle: result.openGraph["og:title"],
+  ogDescription: result.openGraph["og:description"],
+  twitterCard: result.twitter["twitter:card"],
+});
+
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify(result.structuredData),
+    },
+  ],
+});
+```
+
+### React Example
+
+```tsx
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine({
+  siteName: "My App",
+});
+
+const result = seo.generate({
+  title: "Home",
+  description: "Welcome to my website",
+});
+
+// Pass generated SEO data to your preferred React head management solution.
+```
+
+### Angular Example
+
+Angular applications can use the generated SEO data with Angular's built-in `Title` and `Meta` services.
+
+```ts
+import { Title, Meta } from "@angular/platform-browser";
+import { createSeoEngine } from "seo-engine";
+
+const seo = createSeoEngine({
+  siteName: "My App",
+});
+
+const result = seo.generate({
+  title: "Home",
+  description: "Welcome to my website",
+});
+
+// Inside an Angular component/service:
+titleService.setTitle(result.title);
+
+metaService.updateTag({
+  name: "description",
+  content: result.meta.description ?? "",
+});
+```
+
+---
+
 ## ⚙️ Configuration
 
 ```ts
@@ -303,9 +437,10 @@ SchemaType;
 
 - Additional schema types (FAQPage, Product, etc.)
 - More official plugins
-- Framework-specific integrations
+- Framework adapters
 - Automated release workflows
 - Extended SEO analysis
+- AI-powered SEO suggestions
 
 ---
 
