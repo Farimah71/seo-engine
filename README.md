@@ -385,7 +385,7 @@ with:
 
 ## ⚠️ Error Handling
 
-The engine provides structured errors:
+The engine provides structured errors with predefined error codes:
 
 ```ts
 try {
@@ -400,7 +400,11 @@ try {
 Available error codes:
 
 ```ts
+import { ERROR_CODES } from "seo-engine";
+
 ERROR_CODES.INVALID_INPUT;
+ERROR_CODES.INVALID_SCHEMA;
+ERROR_CODES.GENERATION_FAILED;
 ```
 
 ---
