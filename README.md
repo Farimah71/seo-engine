@@ -1,5 +1,8 @@
 # seo-engine
 
+[![npm version](https://img.shields.io/npm/v/seo-engine.svg)](https://www.npmjs.com/package/seo-engine)
+[![License](https://img.shields.io/npm/l/seo-engine.svg)](LICENSE)
+
 A lightweight, framework-agnostic TypeScript library for generating SEO metadata, Open Graph data, Twitter Cards, structured data, and HTML output from a single configuration object.
 
 > Generate consistent SEO data with sensible defaults, extensible plugins, configurable schema builders, and optional SEO scoring.
