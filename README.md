@@ -1,3 +1,11 @@
+<div align="center">
+  <img
+    src="https://github.com/user-attachments/assets/0be84116-607d-44fc-b655-3d6ded2350c9"
+    alt="seo-engine Logo"
+    width="350"
+  />
+</div>
+
 # seo-engine
 
 [![npm version](https://img.shields.io/npm/v/seo-engine.svg)](https://www.npmjs.com/package/seo-engine)
