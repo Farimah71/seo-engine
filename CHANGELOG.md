@@ -1,5 +1,11 @@
 # seo-engine
 
+## 1.1.1
+
+### Patch Changes
+
+- a493860: Update package documentation by editing features and adding logo
+
 ## 1.1.0
 
 ### Minor Changes
