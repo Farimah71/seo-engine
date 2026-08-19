@@ -29,6 +29,52 @@ export type SeoDTO = {
   about?: string;
 
   parentUrl?: string;
+
+  // FAQPage
+  faqs?: Array<{
+    question: string;
+    answer: string;
+  }>;
+
+  // Product
+  brand?: string;
+  sku?: string;
+  mpn?: string;
+
+  offers?: {
+    price: string;
+    priceCurrency: string;
+    availability?: string;
+    url?: string;
+  };
+
+  rating?: {
+    value: string;
+    bestRating?: string;
+    worstRating?: string;
+  };
+
+  review?: Array<{
+    author?: string;
+    reviewBody?: string;
+  }>;
+
+  // HowTo
+  steps?: Array<{
+    text: string;
+    name?: string;
+    url?: string;
+  }>;
+
+  totalTime?: string;
+
+  estimatedCost?: {
+    currency: string;
+    value: string;
+  };
+
+  supply?: string[];
+  tool?: string[];
 };
 
 type SeoScore = {

@@ -5,6 +5,9 @@ export const SchemaTypes = {
   Article: "Article",
   Organization: "Organization",
   BreadcrumbList: "BreadcrumbList",
+  FAQPage: "FAQPage",
+  Product: "Product",
+  HowTo: "HowTo",
 } as const;
 
 export type SchemaType = (typeof SchemaTypes)[keyof typeof SchemaTypes];

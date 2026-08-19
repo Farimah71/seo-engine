@@ -358,6 +358,9 @@ Built-in schemas are supported:
 - Article
 - Organization
 - BreadcrumbList
+- FAQPage
+- Product
+- HowTo
 
 You can also provide your own JSON-LD schema:
 
@@ -453,7 +456,6 @@ SchemaType;
 
 ## 🛣️ Roadmap
 
-- Additional schema types (FAQPage, Product, etc.)
 - More official plugins
 - Framework adapters
 - Automated release workflows
